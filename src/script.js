@@ -151,3 +151,7 @@ senderModal.addEventListener('click', (e) => {
     senderModal.classList.remove('show');
   }
 });
+
+function openGithub(){
+    window.open("https://github.com/MdMahbubTanmay", "_blank");
+}
