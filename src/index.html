@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2Stranger BD Fake Chat Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo-group">
+        <div class="logo-green"></div>
+        <div class="logo-red"></div>
+      </div>
+      <div class="status-group">
+        <h2 id="statusTitle">Stranger</h2>
+        <div class="online-info">
+          <span class="dot"></span>
+          <span id="onlineCount">25,171</span> online
+        </div>
+      </div>
+      <div class="menu-wrapper">
+        <button id="menuBtn" class="menu-btn">&#8942;</button>
+        <div id="menuDropdown" class="menu-dropdown">
+          <button id="editOnlineBtn">Edit Active Users</button>
+          <button id="addLeaveBtn">Add Stranger Left Msg</button>
+          <button id="removeLeaveBtn">Remove Stranger Left Msg</button>
+          <button id="clearChatBtn">Clear Chat</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="chatArea" class="chat-area">
+      <div class="start-notice">You are now chatting with a stranger. Say hi!</div>
+    </main>
+
+    <footer class="footer">
+      <button id="nextBtn" class="next-btn">Next</button>
+      <input type="text" id="msgInput" placeholder="Type a message">
+<button id="sendBtn" class="send-btn" aria-label="Send">
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="#06140d">
+    <path d="M3.4 20.4l17.45-7.48a1 1 0 0 0 0-1.84L3.4 3.6a.993.993 0 0 0-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"/>
+  </svg>
+</button>
+
+    </footer>
+
+    <div id="senderModal" class="modal-overlay">
+      <div class="modal-box">
+        <p class="modal-title">Send message as?</p>
+        <div class="modal-btns">
+          <button id="chooseSendBtn" class="modal-send">Send</button>
+          <button id="chooseRecvBtn" class="modal-recv">Receive </button>
+        </div>
+        <button id="cancelModalBtn" class="modal-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

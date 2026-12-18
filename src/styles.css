@@ -1,0 +1,403 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  background-color: #050d0a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100dvh;
+}
+
+.app {
+  width: 100%;
+  max-width: 450px;
+  height: 100dvh;
+  background-color: #091310;
+  background-image: radial-gradient(#173026 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 500px) {
+  .app {
+    height: 92dvh;
+    border-radius: 26px;
+    border: 1px solid #1a2923;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+  }
+}
+
+.header {
+  background: #101916;
+  margin: 12px;
+  padding: 12px 16px;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #1a2923;
+  position: relative;
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+.logo-group {
+  display: flex;
+  align-items: center;
+}
+
+.logo-green {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #22b573;
+}
+
+.logo-red {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #ff5b6e;
+  margin-left: -12px;
+  border: 3px solid #101916;
+}
+
+.status-group {
+  flex: 1;
+}
+
+.status-group h2 {
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.online-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #cfd8d4;
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.online-info span:nth-child(2) {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: #22b573;
+  border-radius: 50%;
+}
+
+.menu-wrapper {
+  position: relative;
+}
+
+.menu-btn {
+  background: none;
+  border: none;
+  color: #9ba8a3;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0 6px;
+}
+
+.menu-dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 38px;
+  background: #14221d;
+  border: 1px solid #263d34;
+  border-radius: 12px;
+  width: 215px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+.menu-dropdown.show {
+  display: block;
+}
+
+.menu-dropdown button {
+  width: 100%;
+  padding: 12px 14px;
+  background: none;
+  border: none;
+  border-bottom: 1px solid #1f332c;
+  color: #eef5f2;
+  text-align: left;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.menu-dropdown button:last-child {
+  border-bottom: none;
+}
+
+.menu-dropdown button:hover {
+  background: #1f352d;
+}
+
+.chat-area {
+  flex: 1;
+  padding: 10px 14px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.start-notice {
+  text-align: center;
+  color: #a9b8b1;
+  font-size: 13.5px;
+  line-height: 1.5;
+  padding: 6px 16px 10px;
+}
+
+.msg-row {
+  display: flex;
+  flex-direction: column;
+}
+
+.msg-row.received {
+  align-items: flex-start;
+}
+
+.msg-row.sent {
+  align-items: flex-end;
+}
+
+.bubble {
+  max-width: 80%;
+  padding: 12px 16px;
+  border-radius: 22px;
+  font-size: 15.5px;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.received .bubble {
+  background: #121c19;
+  color: #f1f5f3;
+  border-bottom-left-radius: 6px;
+}
+
+.sent .bubble {
+  background: #22b573;
+  color: #071912;
+  border-bottom-right-radius: 6px;
+  font-weight: 500;
+}
+
+.seen {
+  color: #22b573;
+  font-size: 11px;
+  margin-top: 4px;
+  margin-right: 6px;
+  font-weight: 500;
+}
+
+.left-text {
+  text-align: center;
+  color: #ff5b6e;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 14px 0 12px;
+}
+
+.chat-over-card {
+  background: #101916;
+  border: 1px solid #1c2c26;
+  border-radius: 22px;
+  padding: 20px 16px;
+  text-align: center;
+}
+
+.chat-over-card p {
+  color: #ffffff;
+  font-size: 15.5px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.card-btns {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.card-btns button {
+  flex: 1;
+  padding: 13px;
+  border-radius: 16px;
+  border: none;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-home {
+  background: #1b2823;
+  color: #ffffff;
+}
+
+.btn-new {
+  background: #22b573;
+  color: #071912;
+}
+
+.btn-save {
+  width: 100%;
+  background: #14221d;
+  border: 1px solid #22352e;
+  color: #eef5f2;
+  padding: 13px 16px;
+  border-radius: 16px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.footer {
+  background: #101916;
+  padding: 10px 12px;
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid #1a2923;
+  flex-shrink: 0;
+}
+
+.next-btn {
+  background: #f5f5f5;
+  color: #071912;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 24px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  min-width: 76px;
+}
+
+#msgInput {
+  flex: 1;
+  min-width: 0;
+  background: #16221e;
+  border: 1px solid #22352e;
+  color: #ffffff;
+  padding: 12px 16px;
+  border-radius: 24px;
+  font-size: 15px;
+  outline: none;
+}
+
+#msgInput::placeholder {
+  color: #6a7d75;
+}
+
+.send-btn {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #22b573;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.75);
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  padding: 20px;
+}
+
+.modal-overlay.show {
+  display: flex;
+}
+
+.modal-box {
+  background: #101916;
+  border: 1px solid #263d34;
+  border-radius: 22px;
+  padding: 22px 20px;
+  width: 100%;
+  max-width: 310px;
+  text-align: center;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+}
+
+.modal-title {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.modal-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal-btns button {
+  width: 100%;
+  padding: 13px;
+  border-radius: 14px;
+  border: none;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.modal-send {
+  background: #22b573;
+  color: #071912;
+}
+
+.modal-recv {
+  background: #1b2823;
+  color: #ffffff;
+  border: 1px solid #2a3e36;
+}
+
+.modal-cancel {
+  margin-top: 14px;
+  background: none;
+  border: none;
+  color: #9ba8a3;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
